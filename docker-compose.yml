@@ -1,0 +1,12 @@
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: placement-buddy-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - placement_buddy_mongo:/data/db
+volumes:
+  placement_buddy_mongo:

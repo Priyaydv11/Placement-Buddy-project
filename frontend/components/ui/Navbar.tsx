@@ -1,0 +1,3 @@
+"use client";
+import Link from "next/link";import {useAuth} from "@/context/AuthContext";
+export default function Navbar(){const {isAuthenticated,logout,user}=useAuth();return <header className="site-header"><nav className="nav-inner"><Link href="/" className="brand"><span className="brand-mark">P</span><span>Placement<span className="brand-accent">Buddy</span></span></Link><div className="nav-links">{isAuthenticated?<><Link href="/dashboard">Dashboard</Link><span className="muted small">{user?.username}</span><button className="nav-button" onClick={logout}>Log out</button></>:<><Link href="/login">Sign in</Link><Link className="nav-cta" href="/register">Create account</Link></>}</div></nav></header>}
